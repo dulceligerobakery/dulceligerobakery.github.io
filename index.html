@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dulce Ligero · Portafolio</title>
+<meta name="description" content="Algunos de nuestros pasteles, cupcakes y postres. Pedidos por WhatsApp.">
+<!-- Las ligas son personales: que los buscadores no guarden la página -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff1f6">
+<!-- Vista previa al pegar la liga en WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dulce Ligero">
+<meta property="og:title" content="Dulce Ligero · Nuestro portafolio">
+<meta property="og:description" content="Pastelería y repostería. Toca para ver algunos de nuestros trabajos.">
+<meta property="og:image" content="https://dulceligerobakery.github.io/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="icono.png">
+<link rel="apple-touch-icon" href="icono-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  /* Los colores de Dulce Ligero (los mismos de la app) */
+  :root {
+    --rosa: #ff2b7c; --rosa-hover: #e61e6b; --rosa-suave: #ffe1ec; --vino: #4d1630; --malva: #94566f; --linea: #ead6df;
+    --fondo: #fffdfb; --wa: #25d366;
+    --curva: cubic-bezier(.22, .61, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fondo); color: var(--vino); font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .pagina { max-width: 980px; margin: 0 auto; transition: opacity .3s ease; }
+
+  /* Portada */
+  .portada { text-align: center; padding: calc(30px + env(safe-area-inset-top, 0px)) 22px 18px; background: linear-gradient(180deg, #fff1f6 0%, var(--fondo) 100%); }
+  .logo { display: block; width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 50%; box-shadow: 0 10px 26px -12px rgba(255, 43, 124, .6); }
+  .nombre { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600; letter-spacing: .3px; line-height: 1.15; margin: 0; }
+  .giro { font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--malva); margin: 5px 0 0; }
+  .hola { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; font-size: 18px; margin: 16px 0 0; }
+  .intro { font-size: 13.5px; color: var(--malva); margin: 4px auto 0; max-width: 320px; }
+  .acciones { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .acciones a { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 99px; font-size: 14px; font-weight: 500;
+                text-decoration: none; transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease; }
+  .acciones a:active { transform: scale(.96); }
+  .acciones svg { width: 18px; height: 18px; flex: none; }
+  .btn-wa { background: var(--vino); color: #fff; box-shadow: 0 8px 18px -10px rgba(77, 22, 48, .7); }
+  .btn-ig { background: #fff; color: var(--vino); border: 1px solid var(--linea); }
+  @media (hover: hover) { .btn-wa:hover { background: #64203f; } .btn-ig:hover { background: #fff6fa; } }
+
+  /* Filtros (solo si la liga trae varios tipos) */
+  .filtro { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 6px 16px 14px; }
+  .filtro button { height: 32px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--linea); background: #fff; color: var(--vino); font-size: 13px;
+                   transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .filtro button.on { background: var(--vino); border-color: var(--vino); color: #fff; }
+  .filtro button em { font-style: normal; opacity: .65; margin-left: 4px; }
+
+  /* Fotos: 2 columnas en el celular, más en pantallas grandes */
+  .fotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 14px; transition: opacity .2s ease; }
+  @media (min-width: 640px) { .fotos { grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 22px; } }
+  @media (min-width: 900px) { .fotos { grid-template-columns: repeat(4, 1fr); } }
+  .foto { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #f6ecef; aspect-ratio: 4 / 5;
+          -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; transition: transform .15s ease; }
+  .foto:active { transform: scale(.98); }
+  .foto.carga { animation: latido 1.2s ease-in-out infinite; }
+  @keyframes latido { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; opacity: 0; transition: opacity .4s ease; }
+  .foto img.lista { opacity: 1; }
+  .foto .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; background: linear-gradient(transparent, rgba(40, 10, 25, .58)); color: #fff;
+               font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .4s ease; }
+  .foto img.lista + .pie { opacity: 1; }
+  .aparece { animation: aparece .45s var(--curva) both; }
+  @keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .pie-pagina { text-align: center; padding: 26px 20px calc(30px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: var(--malva); }
+  .vence { display: inline-flex; align-items: center; gap: 6px; background: #fbf1f5; border-radius: 99px; padding: 4px 12px; margin-bottom: 12px; }
+  .vence svg { width: 14px; height: 14px; }
+  .pie-pagina p { margin: 0; }
+  .pie-pagina a { color: inherit; }
+
+  /* Avisos: liga vencida, sin liga o sin conexión */
+  .aviso { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; text-align: center; padding: 30px 28px; background: linear-gradient(180deg, #fff1f6 0%, var(--fondo) 70%); }
+  .aviso .logo { width: 78px; height: 78px; margin-bottom: 16px; }
+  .aviso h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; margin: 0 0 6px; }
+  .aviso p { margin: 0 auto; font-size: 14px; color: var(--malva); max-width: 290px; }
+  .reintentar { margin-top: 16px; height: 40px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--linea); background: #fff; color: var(--vino); }
+
+  /* Visor: la foto grande, flechas, cuántas van y "Quiero uno así" */
+  .visor { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: rgba(25, 8, 16, .95);
+           padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px)); animation: entra .25s ease; }
+  .visor.sale { animation: sale .22s ease forwards; }
+  @keyframes entra { from { opacity: 0; } }
+  @keyframes sale { to { opacity: 0; } }
+  .visor-arriba { display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 13px; max-width: 760px; width: 100%; margin: 0 auto; }
+  .circulo { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .12); color: #fff; display: grid; place-items: center; transition: background-color .2s ease; }
+  .circulo svg { width: 19px; height: 19px; }
+  @media (hover: hover) { .circulo:hover { background: rgba(255, 255, 255, .22); } }
+  .visor-foto { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin: 10px 0; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
+  .visor-foto img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; pointer-events: none; -webkit-user-drag: none; animation: crece .32s var(--curva);
+                    transition: opacity .2s ease, translate .2s ease; }
+  .visor-foto img.cambiando { opacity: 0; translate: var(--dx, 0) 0; }
+  @keyframes crece { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+  .visor-foto .girito { position: absolute; width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .25); border-top-color: #fff; animation: girar .8s linear infinite;
+                        opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  .visor-foto.cargando .girito { opacity: 1; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  .flecha { position: absolute; top: 50%; margin-top: -20px; }
+  .flecha.izq { left: 0; } .flecha.der { right: 0; }
+  .visor-info { color: #fff; max-width: 760px; width: 100%; margin: 0 auto; }
+  .visor-info b { display: block; font-weight: 500; font-size: 15px; }
+  .visor-info small { display: block; color: rgba(255, 255, 255, .65); font-size: 12px; }
+  .quiero { width: 100%; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--vino); border-radius: 99px;
+            height: 46px; font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .15s ease; }
+  .quiero:active { transform: scale(.98); }
+  .quiero svg { width: 20px; height: 20px; color: var(--wa); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pagina, .acciones a, .filtro button, .fotos, .foto, .foto img, .foto .pie, .circulo, .visor-foto img, .visor-foto .girito, .quiero { transition: none; }
+    .foto.carga, .aparece, .visor, .visor.sale, .visor-foto img, .visor-foto .girito { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina" id="pagina" aria-live="polite"></main>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
+  <div class="visor-arriba"><span id="visorCuenta"></span>
+    <button class="circulo" id="visorCerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="visor-foto" id="visorFoto"><img id="visorImg" alt=""><span class="girito"></span>
+    <button class="circulo flecha izq" id="visorAnt" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="circulo flecha der" id="visorSig" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="visor-info"><b id="visorTit"></b><small id="visorSub"></small>
+    <a class="quiero" id="visorQuiero" href="#" target="_blank" rel="noopener"></a></div>
+</div>
+
+<script>
+  /* Portafolio de Dulce Ligero: una sola página para todas las ligas. Lee el código de la liga (?p=K7P2QX), se lo pregunta al ayudante de fotos
+     (Apps Script de la cuenta de dulceligero, que a su vez le pregunta al servidor de pedidos con su clave) y pinta lo que recibe.
+     Respuesta: { ok, estado: 'activa' | 'vencida' | 'no-existe', para, vence ('2026-12-17' o '' sin límite),
+                  fotos: [{ id (de la copia con marca en Drive), titulo, tipo: 'Pastel' | 'CupCake' | 'Postre', ref }] }
+     Aquí no hay datos de clientes, claves ni la dirección del servidor de pedidos. Las fotos son copias de 1080 px con la marca. */
+  const AYUDANTE = 'https://script.google.com/macros/s/AKfycbyEY-a-AXrJemHKTCbYmzEgSSAWLeEKMMfxBUWKFP9yVSGqza9EoOD_fpJn6Zki4cQK/exec';
+  const WHATSAPP = '528331104515', INSTAGRAM = 'dulceligerobakery';
+  const TIPOS = [{ k: 'Pastel', t: 'Pasteles' }, { k: 'CupCake', t: 'CupCakes' }, { k: 'Postre', t: 'Postres' }];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const SVG = {
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+    reloj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+  };
+  const sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const $ = id => document.getElementById(id);
+  // La copia en Drive (pública solo por su liga); si una dirección falla se intenta la otra
+  const urlFoto = (id, ancho) => (window.PORTAFOLIO_PRUEBA && PORTAFOLIO_PRUEBA.urlFoto) ? PORTAFOLIO_PRUEBA.urlFoto(id, ancho) : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + ancho;
+  const urlFotoOtra = (id, ancho) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + ancho;
+  const ligaWa = texto => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
+  const ligaIg = 'https://www.instagram.com/' + INSTAGRAM + '/';
+  const fechaLarga = iso => { const [a, m, d] = String(iso).split('-').map(Number); return d + ' de ' + MESES[m - 1]; };
+
+  const estado = { datos: null, filtro: 'todo', lista: [], i: 0 };
+  const codigo = (new URLSearchParams(location.search).get('p') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+
+  function botones(textoWa) {
+    return '<div class="acciones"><a class="btn-wa" href="' + esc(ligaWa(textoWa)) + '" target="_blank" rel="noopener">' + SVG.wa + 'Hacer pedido</a>' +
+      '<a class="btn-ig" href="' + esc(ligaIg) + '" target="_blank" rel="noopener">' + SVG.ig + 'Instagram</a></div>';
+  }
+  function aviso(titulo, texto, reintentar) {
+    return '<section class="aviso"><img class="logo" src="logo.png" alt="Dulce Ligero" width="78" height="78"><h1>' + titulo + '</h1><p>' + texto + '</p>' +
+      botones('Hola, me interesa hacer un pedido.') + (reintentar ? '<div><button class="reintentar" type="button" onclick="cargar()">Intentar de nuevo</button></div>' : '') + '</section>';
+  }
+  // Mientras llega: la portada y las fotos como siluetas que palpitan (sin brincos cuando llegan)
+  function htmlCargando() {
+    return '<header class="portada"><img class="logo" src="logo.png" alt="Dulce Ligero" width="92" height="92"><h1 class="nombre">Dulce Ligero</h1><p class="giro">Pastelería y repostería</p>' +
+      '<p class="intro">Cargando el portafolio…</p></header><div class="fotos">' + '<div class="foto carga"></div>'.repeat(6) + '</div>';
+  }
+  function htmlPortafolio() {
+    const d = estado.datos, todas = d.fotos, tipos = TIPOS.filter(t => todas.some(f => f.tipo === t.k));
+    return '<header class="portada"><img class="logo" src="logo.png" alt="Dulce Ligero" width="92" height="92"><h1 class="nombre">Dulce Ligero</h1><p class="giro">Pastelería y repostería</p>' +
+      (d.para ? '<p class="hola">Hola, ' + esc(d.para) + '</p>' : '') +
+      '<p class="intro">' + (d.para ? 'Te compartimos algunos de nuestros trabajos.' : 'Algunos de nuestros trabajos.') + ' Toca una foto para verla grande.</p>' +
+      botones('Hola, vi su portafolio y me interesa hacer un pedido.') + '</header>' +
+      (tipos.length > 1 ? '<nav class="filtro" aria-label="Filtrar">' + [{ k: 'todo', t: 'Todo' }].concat(tipos).map(t =>
+        '<button type="button" data-f="' + t.k + '" class="' + (estado.filtro === t.k ? 'on' : '') + '" aria-pressed="' + (estado.filtro === t.k) + '">' + t.t +
+        '<em>' + (t.k === 'todo' ? todas.length : todas.filter(f => f.tipo === t.k).length) + '</em></button>').join('') + '</nav>' : '<div style="height:8px"></div>') +
+      '<div class="fotos" id="fotos">' + htmlFotos() + '</div>' +
+      '<footer class="pie-pagina">' + (d.vence ? '<span class="vence">' + SVG.reloj + 'Disponible hasta el ' + fechaLarga(d.vence) + '</span>' : '') +
+      '<p>Dulce Ligero · Pastelería y repostería</p><p>Pedidos al <a href="' + esc(ligaWa('Hola, me interesa hacer un pedido.')) + '" target="_blank" rel="noopener">833 110 4515</a> · ' +
+      '<a href="' + esc(ligaIg) + '" target="_blank" rel="noopener">@' + INSTAGRAM + '</a></p></footer>';
+  }
+  const fotosFiltradas = () => estado.filtro === 'todo' ? estado.datos.fotos : estado.datos.fotos.filter(f => f.tipo === estado.filtro);
+  function htmlFotos() {
+    return fotosFiltradas().map((f, i) => '<button class="foto carga" type="button" data-i="' + i + '" aria-label="Ver ' + esc(f.titulo) + '">' +
+      '<img alt="' + esc(f.titulo) + '" loading="lazy" decoding="async" draggable="false" data-id="' + esc(f.id) + '"><span class="pie">' + esc(f.titulo) + '</span></button>').join('');
+  }
+  // Cada foto aparece suave cuando llega (las primeras, una tras otra)
+  function cargarFotos() {
+    document.querySelectorAll('#fotos .foto').forEach((b, i) => {
+      const img = b.querySelector('img'), id = img.dataset.id;
+      if (!sinMovimiento() && i < 12) { b.style.animationDelay = ''; b.classList.add('aparece'); b.style.animationDelay = (i * 50) + 'ms'; }
+      img.onload = () => { b.classList.remove('carga'); img.classList.add('lista'); };
+      img.onerror = () => { if (!img._otra) { img._otra = true; img.src = urlFotoOtra(id, 540); } else b.classList.remove('carga'); };
+      img.src = urlFoto(id, 540);
+    });
+  }
+  function pintar(html, suave) {
+    const p = $('pagina');
+    const poner = () => { p.innerHTML = html; if (estado.datos && estado.datos.estado === 'activa' && $('fotos')) cargarFotos(); };
+    if (!suave || sinMovimiento()) { poner(); return; }
+    p.style.opacity = 0;
+    setTimeout(() => { poner(); p.style.opacity = ''; }, 220);
+  }
+  function filtrar(k) {
+    if (k === estado.filtro) return;
+    estado.filtro = k;
+    document.querySelectorAll('.filtro button').forEach(b => { const on = b.dataset.f === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const cont = $('fotos');
+    if (sinMovimiento()) { cont.innerHTML = htmlFotos(); cargarFotos(); return; }
+    cont.style.opacity = 0;
+    setTimeout(() => { cont.innerHTML = htmlFotos(); cargarFotos(); cont.style.opacity = ''; }, 200);
+  }
+
+  function pedir(cod) {
+    if (window.PORTAFOLIO_PRUEBA) return PORTAFOLIO_PRUEBA.pedir(cod);
+    return fetch(AYUDANTE + '?p=' + encodeURIComponent(cod)).then(r => r.json());
+  }
+  function cargar() {
+    if (!codigo) { pintar(aviso('Nuestro portafolio', 'Pídele a Dulce Ligero una liga para ver nuestros trabajos, o míralos en Instagram.'), false); return; }
+    estado.datos = null;
+    pintar(htmlCargando(), !!$('pagina').innerHTML);
+    pedir(codigo).then(r => {
+      if (!r || !r.ok) throw new Error(r && r.error || 'respuesta');
+      estado.datos = r;
+      if (r.estado !== 'activa') { pintar(aviso('Esta liga ya no está disponible', 'Pídele una nueva a Dulce Ligero por WhatsApp, o mira nuestro trabajo en Instagram.'), true); return; }
+      if (!r.fotos || !r.fotos.length) { pintar(aviso('Aún no hay fotos aquí', 'Escríbenos por WhatsApp y con gusto te mandamos ejemplos.'), true); return; }
+      if (r.para) document.title = 'Dulce Ligero · Portafolio para ' + r.para;
+      pintar(htmlPortafolio(), true);
+    }).catch(() => pintar(aviso('No se pudo cargar', 'Revisa tu conexión a internet e intenta de nuevo.', true), true));
+  }
+
+  /* ----- Visor ----- */
+  const visor = $('visor');
+  function abrirVisor(i) {
+    estado.lista = fotosFiltradas(); estado.i = i;
+    ponerVisor(0);
+    clearTimeout(visor._t); visor.classList.remove('sale'); visor.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('visorCerrar').focus({ preventScroll: true });
+    history.pushState({ visor: true }, '');   // atrás del teléfono cierra la foto
+  }
+  function cerrarVisor(desdeAtras) {
+    if (visor.hidden) return;
+    if (!desdeAtras && history.state && history.state.visor) { history.back(); return; }
+    document.body.style.overflow = '';
+    if (sinMovimiento()) { visor.hidden = true; return; }
+    visor.classList.add('sale'); visor._t = setTimeout(() => { visor.hidden = true; visor.classList.remove('sale'); }, 220);
+  }
+  window.addEventListener('popstate', () => cerrarVisor(true));
+  function ponerVisor(dir) {
+    const f = estado.lista[estado.i], img = $('visorImg'), caja = $('visorFoto');
+    const poner = () => {
+      caja.classList.add('cargando');
+      img.onload = () => caja.classList.remove('cargando');
+      img.onerror = () => { if (!img._otra) { img._otra = true; img.src = urlFotoOtra(f.id, 1080); } else caja.classList.remove('cargando'); };
+      img._otra = false; img.alt = f.titulo; img.src = urlFoto(f.id, 1080);
+      $('visorTit').textContent = f.titulo;
+      $('visorSub').textContent = f.tipo === 'CupCake' ? 'CupCakes' : f.tipo;
+      $('visorCuenta').textContent = (estado.i + 1) + ' de ' + estado.lista.length;
+      $('visorAnt').hidden = estado.i === 0; $('visorSig').hidden = estado.i === estado.lista.length - 1;
+      $('visorQuiero').href = ligaWa('Hola, vi su portafolio y me interesa algo como esto: ' + f.titulo + (f.ref ? ' (ref. ' + f.ref + ')' : '') + '.');
+    };
+    if (!dir || sinMovimiento()) { poner(); return; }
+    img.style.setProperty('--dx', (dir > 0 ? -28 : 28) + 'px'); img.classList.add('cambiando');
+    setTimeout(() => { poner(); img.style.setProperty('--dx', (dir > 0 ? 28 : -28) + 'px'); void img.offsetWidth; img.classList.remove('cambiando'); }, 200);
+  }
+  const pasar = d => { const i = estado.i + d; if (i < 0 || i >= estado.lista.length) return; estado.i = i; ponerVisor(d); };
+  $('visorQuiero').innerHTML = SVG.wa + 'Quiero uno así';
+  $('visorCerrar').onclick = () => cerrarVisor();
+  $('visorAnt').onclick = () => pasar(-1);
+  $('visorSig').onclick = () => pasar(1);
+  visor.addEventListener('click', e => { if (e.target === visor || e.target.id === 'visorFoto') cerrarVisor(); });
+  document.addEventListener('keydown', e => {
+    if (visor.hidden) return;
+    if (e.key === 'Escape') cerrarVisor(); else if (e.key === 'ArrowLeft') pasar(-1); else if (e.key === 'ArrowRight') pasar(1);
+  });
+  // Deslizar a los lados para pasar de foto
+  (function () {
+    let ini = null;
+    const caja = $('visorFoto');
+    caja.addEventListener('pointerdown', e => { ini = e.isPrimary && !e.target.closest('button') ? { x: e.clientX, y: e.clientY } : null; });
+    caja.addEventListener('pointerup', e => {
+      if (!ini) return;
+      const dx = e.clientX - ini.x, dy = e.clientY - ini.y; ini = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) pasar(dx < 0 ? 1 : -1);
+    });
+    caja.addEventListener('pointercancel', () => { ini = null; });
+  })();
+
+  $('pagina').addEventListener('click', e => {
+    const fb = e.target.closest('.filtro button'); if (fb) { filtrar(fb.dataset.f); return; }
+    const foto = e.target.closest('.foto'); if (foto && foto.dataset.i != null && !foto.classList.contains('carga')) abrirVisor(+foto.dataset.i);
+  });
+  // Sin "guardar imagen" al dejar apretado ni clic derecho sobre las fotos (las capturas no se pueden impedir; por eso llevan la marca)
+  document.addEventListener('contextmenu', e => { if (e.target.closest('.foto, .visor-foto')) e.preventDefault(); });
+
+  cargar();
+</script>
+</body>
+</html>
