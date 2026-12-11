@@ -55,7 +55,7 @@
   .filtro { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 6px 16px 14px; }
   .filtro button { height: 32px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--linea); background: #fff; color: var(--vino); font-size: 13px;
                    transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
-  .filtro button.on { background: var(--vino); border-color: var(--vino); color: #fff; }
+  .filtro button.on { background: var(--rosa); border-color: var(--rosa); color: #fff; }
   .filtro button em { font-style: normal; opacity: .65; margin-left: 4px; }
 
   /* Fotos: 2 columnas en el celular, más en pantallas grandes */
@@ -69,9 +69,6 @@
   @keyframes latido { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
   .foto img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; opacity: 0; transition: opacity .4s ease; }
   .foto img.lista { opacity: 1; }
-  .foto .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; background: linear-gradient(transparent, rgba(40, 10, 25, .58)); color: #fff;
-               font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .4s ease; }
-  .foto img.lista + .pie { opacity: 1; }
   .aparece { animation: aparece .45s var(--curva) both; }
   @keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -88,38 +85,60 @@
   .aviso p { margin: 0 auto; font-size: 14px; color: var(--malva); max-width: 290px; }
   .reintentar { margin-top: 16px; height: 40px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--linea); background: #fff; color: var(--vino); }
 
-  /* Visor: la foto grande, flechas, cuántas van y "Quiero uno así" */
-  .visor { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: rgba(25, 8, 16, .95);
-           padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px)); animation: entra .25s ease; }
+  /* Ficha de la foto: la foto arriba y sus datos abajo (en pantallas grandes, lado a lado) */
+  .visor { position: fixed; inset: 0; z-index: 10; display: flex; align-items: stretch; justify-content: center; background: rgba(25, 8, 16, .55); animation: entra .25s ease; }
   .visor.sale { animation: sale .22s ease forwards; }
   @keyframes entra { from { opacity: 0; } }
   @keyframes sale { to { opacity: 0; } }
-  .visor-arriba { display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 13px; max-width: 760px; width: 100%; margin: 0 auto; }
-  .circulo { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .12); color: #fff; display: grid; place-items: center; transition: background-color .2s ease; }
+  .ficha { position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--fondo); overflow: hidden; animation: sube .32s var(--curva); }
+  @keyframes sube { from { transform: translateY(24px); opacity: .4; } }
+  .circulo { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: var(--vino); display: grid; place-items: center;
+             box-shadow: 0 4px 14px -6px rgba(77, 22, 48, .45); transition: background-color .2s ease, transform .15s ease; }
+  .circulo:active { transform: scale(.94); }
+  .circulo:focus { outline: none; } .circulo:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
   .circulo svg { width: 19px; height: 19px; }
-  @media (hover: hover) { .circulo:hover { background: rgba(255, 255, 255, .22); } }
-  .visor-foto { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin: 10px 0; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
-  .visor-foto img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; pointer-events: none; -webkit-user-drag: none; animation: crece .32s var(--curva);
+  @media (hover: hover) { .circulo:hover { background: #fff6fa; } }
+  .visor-foto { position: relative; display: flex; align-items: center; justify-content: center; background: var(--rosa-suave); flex: 1 1 auto; min-height: 0; width: 100%;
+                -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-y; overflow: hidden; }
+  .visor-foto img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; animation: crece .32s var(--curva);
                     transition: opacity .2s ease, translate .2s ease; }
   .visor-foto img.cambiando { opacity: 0; translate: var(--dx, 0) 0; }
-  @keyframes crece { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
-  .visor-foto .girito { position: absolute; width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .25); border-top-color: #fff; animation: girar .8s linear infinite;
+  @keyframes crece { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+  .visor-foto .girito { position: absolute; width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255, 43, 124, .2); border-top-color: var(--rosa); animation: girar .8s linear infinite;
                         opacity: 0; transition: opacity .2s ease; pointer-events: none; }
   .visor-foto.cargando .girito { opacity: 1; }
   @keyframes girar { to { transform: rotate(360deg); } }
+  .cerrar { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 2; }
   .flecha { position: absolute; top: 50%; margin-top: -20px; }
-  .flecha.izq { left: 0; } .flecha.der { right: 0; }
-  .visor-info { color: #fff; max-width: 760px; width: 100%; margin: 0 auto; }
-  .visor-info b { display: block; font-weight: 500; font-size: 15px; }
-  .visor-info small { display: block; color: rgba(255, 255, 255, .65); font-size: 12px; }
-  .quiero { width: 100%; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--vino); border-radius: 99px;
-            height: 46px; font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .15s ease; }
+  .flecha.izq { left: 12px; } .flecha.der { right: 12px; }
+  .cuenta { position: absolute; right: 12px; bottom: 12px; background: rgba(255, 255, 255, .9); color: var(--vino); font-size: 12px; border-radius: 99px; padding: 3px 10px; }
+  .ficha-info { flex: none; padding: 16px 20px calc(18px + env(safe-area-inset-bottom, 0px)); transition: opacity .2s ease; }
+  .ficha-info.cambiando { opacity: 0; }
+  .ficha-info h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.15; margin: 0 0 4px; }
+  .adapta { margin: 0; font-size: 14px; color: var(--malva); }
+  .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .dato { border: 1px solid var(--linea); border-radius: 14px; padding: 9px 13px; background: #fff; }
+  .dato.ancho { grid-column: 1 / -1; }
+  .dato small { display: block; font-size: 11.5px; color: var(--malva); }
+  .dato b { display: block; font-weight: 600; font-size: 15px; }
+  .dato.vacio b { font-weight: 500; color: var(--malva); font-style: italic; }
+  .quiero { width: 100%; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--rosa); color: #fff; border-radius: 99px;
+            height: 50px; font-weight: 500; font-size: 15.5px; text-decoration: none; box-shadow: 0 10px 22px -12px rgba(255, 43, 124, .8); transition: transform .15s ease, background-color .2s ease; }
   .quiero:active { transform: scale(.98); }
-  .quiero svg { width: 20px; height: 20px; color: var(--wa); }
+  @media (hover: hover) { .quiero:hover { background: var(--rosa-hover); } }
+  .quiero svg { width: 20px; height: 20px; }
+  /* Pantallas grandes: tarjeta al centro, foto a la izquierda y datos a la derecha */
+  @media (min-width: 820px) {
+    .visor { align-items: center; padding: 24px; }
+    .ficha { max-width: 920px; height: auto; max-height: calc(100vh - 48px); display: grid; grid-template-columns: 1.15fr 1fr; border-radius: 22px; overflow: hidden; }
+    .visor-foto { height: 100%; min-height: 520px; }
+    .ficha-info { overflow-y: auto; padding: 28px 28px 26px; align-self: center; }
+    .cerrar { top: 14px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .pagina, .acciones a, .filtro button, .fotos, .foto, .foto img, .foto .pie, .circulo, .visor-foto img, .visor-foto .girito, .quiero { transition: none; }
-    .foto.carga, .aparece, .visor, .visor.sale, .visor-foto img, .visor-foto .girito { animation: none; }
+    .pagina, .acciones a, .filtro button, .fotos, .foto, .foto img, .circulo, .visor-foto img, .visor-foto .girito, .quiero, .ficha-info { transition: none; }
+    .foto.carga, .aparece, .visor, .visor.sale, .ficha, .visor-foto img, .visor-foto .girito { animation: none; }
   }
 </style>
 </head>
@@ -127,20 +146,26 @@
 <main class="pagina" id="pagina" aria-live="polite"></main>
 
 <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
-  <div class="visor-arriba"><span id="visorCuenta"></span>
-    <button class="circulo" id="visorCerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="visor-foto" id="visorFoto"><img id="visorImg" alt=""><span class="girito"></span>
-    <button class="circulo flecha izq" id="visorAnt" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button class="circulo flecha der" id="visorSig" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
-  <div class="visor-info"><b id="visorTit"></b><small id="visorSub"></small>
-    <a class="quiero" id="visorQuiero" href="#" target="_blank" rel="noopener"></a></div>
+  <div class="ficha" id="ficha">
+    <button class="circulo cerrar" id="visorCerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="visor-foto" id="visorFoto"><img id="visorImg" alt=""><span class="girito"></span>
+      <button class="circulo flecha izq" id="visorAnt" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="circulo flecha der" id="visorSig" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <span class="cuenta" id="visorCuenta"></span></div>
+    <div class="ficha-info" id="fichaInfo">
+      <h2 id="visorTit"></h2>
+      <p class="adapta">Lo adaptamos a tu fiesta: colores, figura y mensaje.</p>
+      <div class="datos" id="visorDatos"></div>
+      <a class="quiero" id="visorQuiero" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
 </div>
 
 <script>
   /* Portafolio de Dulce Ligero: una sola página para todas las ligas. Lee el código de la liga (?p=K7P2QX), se lo pregunta al ayudante de fotos
      (Apps Script de la cuenta de dulceligero, que a su vez le pregunta al servidor de pedidos con su clave) y pinta lo que recibe.
      Respuesta: { ok, estado: 'activa' | 'vencida' | 'no-existe', para, vence ('2026-12-17' o '' sin límite),
-                  fotos: [{ id (de la copia con marca en Drive), titulo, tipo: 'Pastel' | 'CupCake' | 'Postre', ref }] }
+                  fotos: [{ id (de la copia con marca en Drive), tipo: 'Pastel' | 'CupCake' | 'Postre', ref, ocasion, pan, betun, relleno, postre }] }
      Aquí no hay datos de clientes, claves ni la dirección del servidor de pedidos. Las fotos son copias de 1080 px con la marca. */
   const AYUDANTE = 'https://script.google.com/macros/s/AKfycbyEY-a-AXrJemHKTCbYmzEgSSAWLeEKMMfxBUWKFP9yVSGqza9EoOD_fpJn6Zki4cQK/exec';
   const WHATSAPP = '528331104515', INSTAGRAM = 'dulceligerobakery';
@@ -176,6 +201,9 @@
     return '<div class="acciones"><a class="btn-wa" href="' + esc(ligaWa(textoWa)) + '" target="_blank" rel="noopener">' + SVG.wa + 'Hacer pedido</a>' +
       '<a class="btn-ig" href="' + esc(ligaIg) + '" target="_blank" rel="noopener">' + SVG.ig + 'Instagram</a></div>';
   }
+  // Cómo se nombra una foto ante el cliente: solo el tipo (y cuál postre); las palabras clave son internas del negocio
+  const nombreFoto = f => f.tipo === 'Postre' && f.postre ? 'Postre · ' + f.postre : (f.tipo === 'CupCake' ? 'CupCakes' : f.tipo);
+
   function aviso(titulo, texto, reintentar) {
     return '<section class="aviso"><img class="logo" src="logo.png" alt="Dulce Ligero" width="78" height="78"><h1>' + titulo + '</h1><p>' + texto + '</p>' +
       botones('Hola, me interesa hacer un pedido.') + (reintentar ? '<div><button class="reintentar" type="button" onclick="cargar()">Intentar de nuevo</button></div>' : '') + '</section>';
@@ -201,8 +229,8 @@
   }
   const fotosFiltradas = () => estado.datos.fotos.filter(f => f.tipo === estado.filtro);
   function htmlFotos() {
-    return fotosFiltradas().map((f, i) => '<button class="foto carga" type="button" data-i="' + i + '" aria-label="Ver ' + esc(f.titulo) + '">' +
-      '<img alt="' + esc(f.titulo) + '" loading="lazy" decoding="async" draggable="false" data-id="' + esc(f.id) + '"><span class="pie">' + esc(f.titulo) + '</span></button>').join('');
+    return fotosFiltradas().map((f, i) => '<button class="foto carga" type="button" data-i="' + i + '" aria-label="Ver ' + esc(nombreFoto(f)) + '">' +
+      '<img alt="' + esc(nombreFoto(f)) + '" loading="lazy" decoding="async" draggable="false" data-id="' + esc(f.id) + '"></button>').join('');
   }
   // Cada foto aparece suave cuando llega (las primeras, una tras otra)
   function cargarFotos() {
@@ -259,7 +287,7 @@
   function abrirVisor(i) {
     estado.lista = fotosFiltradas(); estado.i = i;
     ponerVisor(0);
-    clearTimeout(visor._t); visor.classList.remove('sale'); visor.hidden = false;
+    clearTimeout(visor._t); visor.classList.remove('sale'); visor.hidden = false; $('ficha').scrollTop = 0;
     document.body.style.overflow = 'hidden';
     $('visorCerrar').focus({ preventScroll: true });
     history.pushState({ visor: true }, '');   // atrás del teléfono cierra la foto
@@ -278,23 +306,27 @@
       caja.classList.add('cargando');
       img.onload = () => caja.classList.remove('cargando');
       img.onerror = () => { if (!img._otra) { img._otra = true; img.src = urlFotoOtra(f.id, 1080); } else caja.classList.remove('cargando'); };
-      img._otra = false; img.alt = f.titulo; img.src = urlFoto(f.id, 1080);
-      $('visorTit').textContent = f.titulo;
-      $('visorSub').textContent = f.tipo === 'CupCake' ? 'CupCakes' : f.tipo;
+      img._otra = false; img.alt = nombreFoto(f); img.src = urlFoto(f.id, 1080);
+      $('visorTit').textContent = f.tipo + (f.ocasion && f.ocasion !== 'Otra' ? ' · ' + f.ocasion : '');
+      $('visorDatos').innerHTML = htmlDatos(f);
       $('visorCuenta').textContent = (estado.i + 1) + ' de ' + estado.lista.length;
       $('visorAnt').hidden = estado.i === 0; $('visorSig').hidden = estado.i === estado.lista.length - 1;
-      $('visorQuiero').href = ligaWa('Hola, vi su portafolio y me interesa algo como esto: ' + f.titulo + '\n' + ligaFoto(f));
+      $('visorQuiero').href = ligaWa('Hola, vi su portafolio y me interesa algo como esto: ' + nombreFoto(f) + '\n' + ligaFoto(f));
     };
     if (!dir || sinMovimiento()) { poner(); return; }
-    img.style.setProperty('--dx', (dir > 0 ? -28 : 28) + 'px'); img.classList.add('cambiando');
-    setTimeout(() => { poner(); img.style.setProperty('--dx', (dir > 0 ? 28 : -28) + 'px'); void img.offsetWidth; img.classList.remove('cambiando'); }, 200);
+    const info = $('fichaInfo');
+    img.style.setProperty('--dx', (dir > 0 ? -28 : 28) + 'px'); img.classList.add('cambiando'); info.classList.add('cambiando');
+    setTimeout(() => { poner(); img.style.setProperty('--dx', (dir > 0 ? 28 : -28) + 'px'); void img.offsetWidth; img.classList.remove('cambiando'); info.classList.remove('cambiando'); }, 200);
   }
+  // Pastel y CupCake: pan, betún y relleno; postre: cuál es. Lo que no se capturó dice "A tu gusto" (no se inventa)
+  const dato = (etiqueta, valor, ancho) => '<div class="dato' + (valor ? '' : ' vacio') + (ancho ? ' ancho' : '') + '"><small>' + etiqueta + '</small><b>' + esc(valor || 'A tu gusto') + '</b></div>';
+  const htmlDatos = f => f.tipo === 'Postre' ? dato('Tipo', f.postre, true) : dato('Pan', f.pan) + dato('Betún', f.betun) + dato('Relleno', f.relleno, true);
   const pasar = d => { const i = estado.i + d; if (i < 0 || i >= estado.lista.length) return; estado.i = i; ponerVisor(d); };
   $('visorQuiero').innerHTML = SVG.wa + 'Quiero uno así';
   $('visorCerrar').onclick = () => cerrarVisor();
   $('visorAnt').onclick = () => pasar(-1);
   $('visorSig').onclick = () => pasar(1);
-  visor.addEventListener('click', e => { if (e.target === visor || e.target.id === 'visorFoto') cerrarVisor(); });
+  visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });   // en pantallas grandes, tocar afuera de la tarjeta cierra
   document.addEventListener('keydown', e => {
     if (visor.hidden) return;
     if (e.key === 'Escape') cerrarVisor(); else if (e.key === 'ArrowLeft') pasar(-1); else if (e.key === 'ArrowRight') pasar(1);
