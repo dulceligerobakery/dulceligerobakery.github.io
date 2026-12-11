@@ -90,7 +90,7 @@
   .visor.sale { animation: sale .22s ease forwards; }
   @keyframes entra { from { opacity: 0; } }
   @keyframes sale { to { opacity: 0; } }
-  .ficha { position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--fondo); overflow: hidden; animation: sube .32s var(--curva); }
+  .ficha { position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; outline: none; animation: sube .32s var(--curva); }
   @keyframes sube { from { transform: translateY(24px); opacity: .4; } }
   .circulo { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: var(--vino); display: grid; place-items: center;
              box-shadow: 0 4px 14px -6px rgba(77, 22, 48, .45); transition: background-color .2s ease, transform .15s ease; }
@@ -98,7 +98,7 @@
   .circulo:focus { outline: none; } .circulo:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
   .circulo svg { width: 19px; height: 19px; }
   @media (hover: hover) { .circulo:hover { background: #fff6fa; } }
-  .visor-foto { position: relative; display: flex; align-items: center; justify-content: center; background: #241019; flex: 1 1 auto; min-height: 0; width: 100%;
+  .visor-foto { position: relative; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; width: 100%;
                 -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-y; overflow: hidden; }
   .visor-foto img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; animation: crece .32s var(--curva);
                     transition: opacity .2s ease, translate .2s ease; }
@@ -108,11 +108,10 @@
                         opacity: 0; transition: opacity .2s ease; pointer-events: none; }
   .visor-foto.cargando .girito { opacity: 1; }
   @keyframes girar { to { transform: rotate(360deg); } }
-  .cerrar { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 2; }
   .flecha { position: absolute; top: 50%; margin-top: -20px; }
   .flecha.izq { left: 12px; } .flecha.der { right: 12px; }
   .cuenta { position: absolute; right: 12px; bottom: 12px; background: rgba(255, 255, 255, .9); color: var(--vino); font-size: 12px; border-radius: 99px; padding: 3px 10px; }
-  .ficha-info { flex: none; padding: 16px 20px calc(18px + env(safe-area-inset-bottom, 0px)); transition: opacity .2s ease; }
+  .ficha-info { flex: none; background: var(--fondo); border-radius: 22px 22px 0 0; padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px)); transition: opacity .2s ease; }
   .ficha-info.cambiando { opacity: 0; }
   .ficha-info h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.15; margin: 0 0 4px; }
   .adapta { margin: 0; font-size: 14px; color: var(--malva); }
@@ -130,8 +129,8 @@
   /* Pantallas grandes (tablet, computadora): la misma ficha vertical, al centro y con esquinas redondas; tocar afuera cierra */
   @media (min-width: 560px) {
     .visor { align-items: center; padding: 20px; }
-    .ficha { max-width: 480px; height: calc(100vh - 40px); height: calc(100dvh - 40px); max-height: 960px; border-radius: 22px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6); }
-    .cerrar { top: 14px; }
+    .ficha { max-width: 480px; height: calc(100vh - 40px); height: calc(100dvh - 40px); max-height: 960px; }
+    .ficha-info { border-radius: 22px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -144,8 +143,7 @@
 <main class="pagina" id="pagina" aria-live="polite"></main>
 
 <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
-  <div class="ficha" id="ficha">
-    <button class="circulo cerrar" id="visorCerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="ficha" id="ficha" tabindex="-1">
     <div class="visor-foto" id="visorFoto"><img id="visorImg" alt=""><span class="girito"></span>
       <button class="circulo flecha izq" id="visorAnt" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button class="circulo flecha der" id="visorSig" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -287,7 +285,7 @@
     ponerVisor(0);
     clearTimeout(visor._t); visor.classList.remove('sale'); visor.hidden = false; $('ficha').scrollTop = 0;
     document.body.style.overflow = 'hidden';
-    $('visorCerrar').focus({ preventScroll: true });
+    $('ficha').focus({ preventScroll: true });
     history.pushState({ visor: true }, '');   // atrás del teléfono cierra la foto
   }
   function cerrarVisor(desdeAtras) {
@@ -321,7 +319,6 @@
   const htmlDatos = f => f.tipo === 'Postre' ? dato('Tipo', f.postre, true) : dato('Pan', f.pan) + dato('Betún', f.betun) + dato('Relleno', f.relleno, true);
   const pasar = d => { const i = estado.i + d; if (i < 0 || i >= estado.lista.length) return; estado.i = i; ponerVisor(d); };
   $('visorQuiero').innerHTML = SVG.wa + 'Quiero uno así';
-  $('visorCerrar').onclick = () => cerrarVisor();
   $('visorAnt').onclick = () => pasar(-1);
   $('visorSig').onclick = () => pasar(1);
   visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });   // en pantallas grandes, tocar afuera de la tarjeta cierra
