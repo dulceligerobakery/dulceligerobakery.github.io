@@ -213,7 +213,6 @@
     const d = estado.datos, todas = d.fotos, tipos = TIPOS.filter(t => todas.some(f => f.tipo === t.k));
     return '<header class="portada"><img class="logo" src="logo.png" alt="Dulce Ligero" width="92" height="92"><h1 class="nombre">Dulce Ligero</h1><p class="giro">Pastelería y repostería</p>' +
       (d.para ? '<p class="hola">Hola, ' + esc(d.para) + '</p>' : '') +
-      '<p class="intro">' + (d.para ? 'Te compartimos algunos de nuestros trabajos.' : 'Algunos de nuestros trabajos.') + ' Toca una foto para verla grande.</p>' +
       botones('Hola, vi su portafolio y me interesa hacer un pedido.') + '</header>' +
       (tipos.length > 1 ? '<nav class="filtro" aria-label="Filtrar">' + tipos.map(t =>
         '<button type="button" data-f="' + t.k + '" class="' + (estado.filtro === t.k ? 'on' : '') + '" aria-pressed="' + (estado.filtro === t.k) + '">' + t.t +
