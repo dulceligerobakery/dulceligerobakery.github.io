@@ -165,7 +165,7 @@
     return d + ' de ' + MESES[m - 1];
   };
 
-  const estado = { datos: null, filtro: 'todo', lista: [], i: 0 };
+  const estado = { datos: null, filtro: 'Pastel', lista: [], i: 0 };
   const params = new URLSearchParams(location.search);
   const codigo = (params.get('p') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   // ?f=…: la foto que pidió el cliente con "Quiero uno así" (el inicio del ID de su copia); al abrir, sale directo en grande
@@ -191,15 +191,15 @@
       (d.para ? '<p class="hola">Hola, ' + esc(d.para) + '</p>' : '') +
       '<p class="intro">' + (d.para ? 'Te compartimos algunos de nuestros trabajos.' : 'Algunos de nuestros trabajos.') + ' Toca una foto para verla grande.</p>' +
       botones('Hola, vi su portafolio y me interesa hacer un pedido.') + '</header>' +
-      (tipos.length > 1 ? '<nav class="filtro" aria-label="Filtrar">' + [{ k: 'todo', t: 'Todo' }].concat(tipos).map(t =>
+      (tipos.length > 1 ? '<nav class="filtro" aria-label="Filtrar">' + tipos.map(t =>
         '<button type="button" data-f="' + t.k + '" class="' + (estado.filtro === t.k ? 'on' : '') + '" aria-pressed="' + (estado.filtro === t.k) + '">' + t.t +
-        '<em>' + (t.k === 'todo' ? todas.length : todas.filter(f => f.tipo === t.k).length) + '</em></button>').join('') + '</nav>' : '<div style="height:8px"></div>') +
+        '<em>' + todas.filter(f => f.tipo === t.k).length + '</em></button>').join('') + '</nav>' : '<div style="height:8px"></div>') +
       '<div class="fotos" id="fotos">' + htmlFotos() + '</div>' +
       '<footer class="pie-pagina">' + (d.vence && fechaLarga(d.vence) ? '<span class="vence">' + SVG.reloj + 'Disponible hasta el ' + fechaLarga(d.vence) + '</span>' : '') +
       '<p>Dulce Ligero · Pastelería y repostería</p><p>Pedidos al <a href="' + esc(ligaWa('Hola, me interesa hacer un pedido.')) + '" target="_blank" rel="noopener">833 110 4515</a> · ' +
       '<a href="' + esc(ligaIg) + '" target="_blank" rel="noopener">@' + INSTAGRAM + '</a></p></footer>';
   }
-  const fotosFiltradas = () => estado.filtro === 'todo' ? estado.datos.fotos : estado.datos.fotos.filter(f => f.tipo === estado.filtro);
+  const fotosFiltradas = () => estado.datos.fotos.filter(f => f.tipo === estado.filtro);
   function htmlFotos() {
     return fotosFiltradas().map((f, i) => '<button class="foto carga" type="button" data-i="' + i + '" aria-label="Ver ' + esc(f.titulo) + '">' +
       '<img alt="' + esc(f.titulo) + '" loading="lazy" decoding="async" draggable="false" data-id="' + esc(f.id) + '"><span class="pie">' + esc(f.titulo) + '</span></button>').join('');
@@ -245,9 +245,12 @@
       if (r.estado !== 'activa') { pintar(aviso('Esta liga ya no está disponible', 'Pídele una nueva a Dulce Ligero por WhatsApp, o mira nuestro trabajo en Instagram.'), true); return; }
       if (!r.fotos || !r.fotos.length) { pintar(aviso('Aún no hay fotos aquí', 'Escríbenos por WhatsApp y con gusto te mandamos ejemplos.'), true); return; }
       if (r.para) document.title = 'Dulce Ligero · Portafolio para ' + r.para;
+      // Siempre por grupo (sin "Todo"): abre en Pasteles, o en el primer grupo que tenga fotos.
+      // Con ?f= abre en el grupo de esa foto y la muestra en grande
+      const pedida = fotoPedida.length >= 6 ? r.fotos.find(f => f.id.indexOf(fotoPedida) === 0) : null;
+      estado.filtro = pedida ? pedida.tipo : (TIPOS.find(t => r.fotos.some(f => f.tipo === t.k)) || TIPOS[0]).k;
       pintar(htmlPortafolio(), true);
-      const i = fotoPedida.length >= 6 ? r.fotos.findIndex(f => f.id.indexOf(fotoPedida) === 0) : -1;
-      if (i !== -1) setTimeout(() => abrirVisor(i), sinMovimiento() ? 0 : 320);   // cuando ya apareció la página
+      if (pedida) setTimeout(() => abrirVisor(fotosFiltradas().indexOf(pedida)), sinMovimiento() ? 0 : 320);   // cuando ya apareció la página
     }).catch(() => pintar(aviso('No se pudo cargar', 'Revisa tu conexión a internet e intenta de nuevo.', true), true));
   }
 
