@@ -166,7 +166,11 @@
   };
 
   const estado = { datos: null, filtro: 'todo', lista: [], i: 0 };
-  const codigo = (new URLSearchParams(location.search).get('p') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  const params = new URLSearchParams(location.search);
+  const codigo = (params.get('p') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  // ?f=…: la foto que pidió el cliente con "Quiero uno así" (el inicio del ID de su copia); al abrir, sale directo en grande
+  const fotoPedida = (params.get('f') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  const ligaFoto = f => location.origin + location.pathname + '?p=' + codigo + '&f=' + f.id.slice(0, 10);
 
   function botones(textoWa) {
     return '<div class="acciones"><a class="btn-wa" href="' + esc(ligaWa(textoWa)) + '" target="_blank" rel="noopener">' + SVG.wa + 'Hacer pedido</a>' +
@@ -242,6 +246,8 @@
       if (!r.fotos || !r.fotos.length) { pintar(aviso('Aún no hay fotos aquí', 'Escríbenos por WhatsApp y con gusto te mandamos ejemplos.'), true); return; }
       if (r.para) document.title = 'Dulce Ligero · Portafolio para ' + r.para;
       pintar(htmlPortafolio(), true);
+      const i = fotoPedida.length >= 6 ? r.fotos.findIndex(f => f.id.indexOf(fotoPedida) === 0) : -1;
+      if (i !== -1) setTimeout(() => abrirVisor(i), sinMovimiento() ? 0 : 320);   // cuando ya apareció la página
     }).catch(() => pintar(aviso('No se pudo cargar', 'Revisa tu conexión a internet e intenta de nuevo.', true), true));
   }
 
@@ -274,7 +280,7 @@
       $('visorSub').textContent = f.tipo === 'CupCake' ? 'CupCakes' : f.tipo;
       $('visorCuenta').textContent = (estado.i + 1) + ' de ' + estado.lista.length;
       $('visorAnt').hidden = estado.i === 0; $('visorSig').hidden = estado.i === estado.lista.length - 1;
-      $('visorQuiero').href = ligaWa('Hola, vi su portafolio y me interesa algo como esto: ' + f.titulo + (f.ref ? ' (ref. ' + f.ref + ')' : '') + '.');
+      $('visorQuiero').href = ligaWa('Hola, vi su portafolio y me interesa algo como esto: ' + f.titulo + '\n' + ligaFoto(f));
     };
     if (!dir || sinMovimiento()) { poner(); return; }
     img.style.setProperty('--dx', (dir > 0 ? -28 : 28) + 'px'); img.classList.add('cambiando');
