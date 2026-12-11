@@ -159,7 +159,11 @@
   const urlFotoOtra = (id, ancho) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + ancho;
   const ligaWa = texto => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
   const ligaIg = 'https://www.instagram.com/' + INSTAGRAM + '/';
-  const fechaLarga = iso => { const [a, m, d] = String(iso).split('-').map(Number); return d + ' de ' + MESES[m - 1]; };
+  const fechaLarga = iso => {
+    let [a, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+    if (!/^\d{4}-\d{2}-\d{2}/.test(String(iso))) { const f = new Date(iso); if (isNaN(f)) return ''; m = f.getMonth() + 1; d = f.getDate(); }   // por si llega como fecha completa
+    return d + ' de ' + MESES[m - 1];
+  };
 
   const estado = { datos: null, filtro: 'todo', lista: [], i: 0 };
   const codigo = (new URLSearchParams(location.search).get('p') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
@@ -187,7 +191,7 @@
         '<button type="button" data-f="' + t.k + '" class="' + (estado.filtro === t.k ? 'on' : '') + '" aria-pressed="' + (estado.filtro === t.k) + '">' + t.t +
         '<em>' + (t.k === 'todo' ? todas.length : todas.filter(f => f.tipo === t.k).length) + '</em></button>').join('') + '</nav>' : '<div style="height:8px"></div>') +
       '<div class="fotos" id="fotos">' + htmlFotos() + '</div>' +
-      '<footer class="pie-pagina">' + (d.vence ? '<span class="vence">' + SVG.reloj + 'Disponible hasta el ' + fechaLarga(d.vence) + '</span>' : '') +
+      '<footer class="pie-pagina">' + (d.vence && fechaLarga(d.vence) ? '<span class="vence">' + SVG.reloj + 'Disponible hasta el ' + fechaLarga(d.vence) + '</span>' : '') +
       '<p>Dulce Ligero · Pastelería y repostería</p><p>Pedidos al <a href="' + esc(ligaWa('Hola, me interesa hacer un pedido.')) + '" target="_blank" rel="noopener">833 110 4515</a> · ' +
       '<a href="' + esc(ligaIg) + '" target="_blank" rel="noopener">@' + INSTAGRAM + '</a></p></footer>';
   }
